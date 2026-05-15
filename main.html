@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Código ASCII | Programación 1</title>
+    <link rel="shortcut icon" href="assets/images/utn-logo.jpg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --utn-blue: #003e7e;
+            --utn-light-blue: #0056b3;
+            --utn-gray: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--utn-gray);
+            color: #333;
+        }
+        .bg-utn {
+            background-color: var(--utn-blue);
+        }
+        .text-utn {
+            color: var(--utn-blue);
+        }
+        .border-utn {
+            border-color: var(--utn-blue);
+        }
+
+        .hero-section {
+            background-color: var(--utn-blue);
+            background-image: radial-gradient(at 0% 0%, rgba(0, 86, 179, 0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 86, 179, 0.4) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(255, 255, 255, 0.1) 0px, transparent 50%),
+                linear-gradient(135deg, var(--utn-blue) 0%, #002a54 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: -10%;
+            left: -5%;
+            width: 40%;
+            height: 120%;
+            background: rgba(255, 255, 255, 0.03);
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            bottom: -20%;
+            right: 0%;
+            width: 30%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 86, 179, 0.2), transparent);
+            clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+            pointer-events: none;
+        }
+        .card {
+            transition: transform 0.2s;
+            border-top: 4px solid var(--utn-blue);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-utn {
+            background-color: var(--utn-blue);
+            color: white;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn-utn:hover {
+            background-color: var(--utn-light-blue);
+        }
+        .btn-utn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #6b7280;
+        }
+        .btn-outline-utn {
+            border: 2px solid var(--utn-blue);
+            background: transparent;
+            color: var(--utn-blue);
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+        }
+        .btn-outline-utn:hover {
+            background-color: var(--utn-blue);
+            color: white;
+        }
+        .btn-outline-utn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            border-color: #9ca3af;
+            color: #9ca3af;
+        }
+        .btn-active-utn {
+            background-color: var(--utn-blue);
+            color: white;
+            border: 2px solid var(--utn-blue);
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 0.5rem;
+        }
+        input[type="number"],
+        input[type="text"] {
+            border: 1px solid #d1d5db;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.4rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            border-color: var(--utn-blue);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #9ca3af;
+            display: inline-block;
+        }
+        .status-dot.active {
+            background-color: #10b981;
+        }
+        .status-dot.found {
+            background-color: #10b981;
+        }
+        .status-dot.not-found {
+            background-color: #ef4444;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .speed-slider {
+            accent-color: var(--utn-blue);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+            background: none;
+            border: none;
+        }
+        .modal-close:hover {
+            color: #003e7e;
+        }
+        .big-o-table th {
+            background-color: var(--utn-blue);
+            color: white;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        .big-o-table td,
+        .big-o-table th {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem 0.8rem;
+        }
+        .big-o-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 0.5rem 0;
+        }
+
+        /* ASCII grid */
+        .ascii-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 6px;
+        }
+        .ascii-cell {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 0.4rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.8rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+        .ascii-cell:hover {
+            border-color: var(--utn-blue);
+            box-shadow: 0 4px 8px rgba(0, 62, 126, 0.15);
+            transform: translateY(-2px);
+        }
+        .ascii-cell .char {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--utn-blue);
+            line-height: 1.2;
+        }
+        .ascii-cell .code {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .ascii-cell.control-char .char {
+            font-size: 0.75rem;
+            color: #475569;
+        }
+        .ascii-cell.highlight {
+            background: #fde047;
+            border-color: #eab308;
+            box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.4);
+            transform: scale(1.03);
+        }
+        @media (max-width: 640px) {
+            .ascii-grid {
+                grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+                gap: 4px;
+            }
+            .ascii-cell {
+                padding: 0.2rem;
+                font-size: 0.7rem;
+            }
+            .ascii-cell .char {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-utn text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-1 rounded">
+                    <img src="assets/images/utn-logo.jpg" alt="Logo UTN" class="h-10">
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">UTN Avellaneda</h1>
+                    <p class="text-xs opacity-90 text-slate-200">Tecnicatura Universitaria en Programación</p>
+                </div>
+            </div>
+            <button onclick="openAboutModal()" class="bg-white text-utn font-bold px-4 py-2 rounded-lg hover:bg-gray-100 transition flex items-center gap-2 text-sm">
+                <i class="fas fa-info-circle"></i> ¿Qué es ASCII?
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Tabla de Código ASCII</h2>
+            <p class="text-xl mb-6 opacity-90">Explorá los 256 caracteres del estándar ASCII y sus representaciones</p>
+            <div class="inline-block bg-white text-utn px-6 py-2 rounded-full font-bold shadow-lg">
+                <i class="fas fa-laptop-code mr-2"></i> Programación 1
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container mx-auto px-4 py-12 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            <!-- Sidebar -->
+            <aside class="space-y-6">
+                <!-- Búsqueda -->
+                <div class="bg-white p-6 rounded-lg shadow-md card border-utn">
+                    <h3 class="text-xl font-bold mb-4 text-utn flex items-center">
+                        <i class="fas fa-search mr-2"></i> Buscar
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Valor (decimal, hex, carácter)</label>
+                            <input type="text" id="searchInput" placeholder="Ej: 65, 0x41, A" class="w-full">
+                        </div>
+                        <button onclick="searchASCII()" class="btn-utn w-full justify-center">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                        <button onclick="clearSearch()" class="btn-outline-utn w-full justify-center text-sm">
+                            <i class="fas fa-times"></i> Limpiar búsqueda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtros -->
+                <div class="bg-white p-6 rounded-lg shadow-md card">
+                    <h3 class="text-lg font-bold mb-3 text-utn flex items-center">
+                        <i class="fas fa-filter mr-2"></i> Rango
+                    </h3>
+                    <div class="flex flex-col space-y-2">
+                        <button id="btnAll" onclick="filterRange('all')" class="btn-active-utn text-sm justify-center w-full">
+                            Todos (0-255)
+                        </button>
+                        <button id="btnStandard" onclick="filterRange('standard')" class="btn-outline-utn text-sm justify-center w-full">
+                            Estándar (0-127)
+                        </button>
+                        <button id="btnExtended" onclick="filterRange('extended')" class="btn-outline-utn text-sm justify-center w-full">
+                            Extendido (128-255)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Leyenda -->
+                <div class="bg-white p-4 rounded-lg shadow-md text-sm space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="legend-color bg-blue-100 border border-blue-300"></span> Carácter imprimible
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="legend-color bg-gray-200 border border-gray-400"></span> Carácter de control
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="legend-color bg-yellow-300 border border-yellow-500"></span> Resultado de búsqueda
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Área de la tabla ASCII -->
+            <section class="lg:col-span-3 space-y-6">
+                <div class="bg-white p-6 rounded-lg shadow-md card">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-2xl font-bold text-utn flex items-center">
+                            <i class="fas fa-table mr-3"></i> Caracteres ASCII
+                        </h3>
+                        <span class="text-sm text-gray-500" id="charCount">256 caracteres</span>
+                    </div>
+                    <div id="asciiContainer" class="ascii-grid">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm border-t-8 border-utn mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="bg-white inline-block p-2 rounded mb-4">
+                <img src="assets/images/utn-logo.jpg" alt="UTN" class="h-8">
+            </div>
+            <p class="font-bold text-white mb-1 uppercase tracking-wider text-xs">UTN - Facultad Regional Avellaneda</p>
+            <p class="text-xs font-medium">Tecnicatura Universitaria en Programación</p>
+        </div>
+    </footer>
+
+    <!-- Modal de detalle de carácter -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+            <div class="text-center mb-4">
+                <span id="detailChar" class="text-7xl font-bold text-utn block"></span>
+                <span id="detailDesc" class="text-lg text-gray-500"></span>
+            </div>
+            <table class="big-o-table">
+                <tr><th>Propiedad</th><th>Valor</th></tr>
+                <tr><td>Decimal</td><td id="detailDec"></td></tr>
+                <tr><td>Hexadecimal</td><td id="detailHex"></td></tr>
+                <tr><td>Octal</td><td id="detailOct"></td></tr>
+                <tr><td>Binario</td><td id="detailBin"></td></tr>
+                <tr><td>HTML Entity</td><td id="detailHtml"></td></tr>
+                <tr><td>Nombre</td><td id="detailName"></td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal "Acerca de ASCII" -->
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAboutModal()">&times;</button>
+            <h2 class="text-3xl font-bold text-utn mb-2">📖 ¿Qué es el código ASCII?</h2>
+            <p class="text-gray-600 mb-4">American Standard Code for Information Interchange</p>
+            <div class="space-y-4 text-gray-800">
+                <p><strong>ASCII</strong> es un estándar de codificación de caracteres que asigna un número único a cada letra, dígito, símbolo y carácter de control.</p>
+                <p>Originalmente usaba 7 bits (0-127), luego se extendió a 8 bits (128-255) para incluir caracteres adicionales como letras acentuadas y símbolos gráficos.</p>
+                <h3 class="text-xl font-bold text-utn">🗂️ Estructura</h3>
+                <ul class="list-disc ml-6 space-y-1">
+                    <li><strong>0-31:</strong> Caracteres de control (NUL, SOH, STX, ...)</li>
+                    <li><strong>32-126:</strong> Caracteres imprimibles (espacio, !, ", números, letras, etc.)</li>
+                    <li><strong>127:</strong> DEL (suprimir)</li>
+                    <li><strong>128-255:</strong> ASCII extendido (depende de la página de códigos)</li>
+                </ul>
+                <p class="text-sm text-gray-500">En esta tabla se muestra la representación más común (CP437/ISO 8859-1) para los extendidos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de aviso / error (reemplaza alerts) -->
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeInfoModal()">&times;</button>
+            <div class="text-center">
+                <i id="infoIcon" class="fas fa-exclamation-circle text-5xl text-utn mb-3"></i>
+                <h3 id="infoTitle" class="text-2xl font-bold text-utn mb-2"></h3>
+                <p id="infoMessage" class="text-gray-600"></p>
+                <button onclick="closeInfoModal()" class="btn-utn mt-4 mx-auto">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Nombres de caracteres de control (0-31 + 127)
+        const controlNames = [
+            "NUL", "SOH", "STX", "ETX", "EOT", "ENQ", "ACK", "BEL",
+            "BS", "TAB", "LF", "VT", "FF", "CR", "SO", "SI",
+            "DLE", "DC1", "DC2", "DC3", "DC4", "NAK", "SYN", "ETB",
+            "CAN", "EM", "SUB", "ESC", "FS", "GS", "RS", "US",
+            "SPACE" // 32 realmente es espacio, pero lo tratamos como imprimible
+        ];
+        const DEL_NAME = "DEL";
+
+        let currentFilter = 'all'; // 'all', 'standard', 'extended'
+        let highlightedIndex = -1;
+
+        // ---- Funciones del nuevo modal de aviso ----
+        function openInfoModal(title, message) {
+            document.getElementById('infoTitle').textContent = title;
+            document.getElementById('infoMessage').textContent = message;
+            document.getElementById('infoModal').classList.add('active');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('active');
+        }
+
+        // Cerrar modal de aviso al hacer clic fuera
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeInfoModal();
+        });
+
+        // Generar la tabla ASCII
+        function buildASCIITable(filter = 'all') {
+            const container = document.getElementById('asciiContainer');
+            container.innerHTML = '';
+            let start = 0,
+                end = 255;
+            if (filter === 'standard') { start = 0;
+                end = 127; } else if (filter === 'extended') { start = 128;
+                end = 255; }
+
+            let count = 0;
+            for (let i = start; i <= end; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'ascii-cell';
+                if (i === highlightedIndex) cell.classList.add('highlight');
+
+                const charSpan = document.createElement('div');
+                charSpan.className = 'char';
+                const codeSpan = document.createElement('div');
+                codeSpan.className = 'code';
+
+                let char, desc;
+                if (i <= 31) {
+                    char = controlNames[i];
+                    desc = char;
+                    cell.classList.add('control-char');
+                } else if (i === 127) {
+                    char = 'DEL';
+                    desc = 'DEL';
+                    cell.classList.add('control-char');
+                } else if (i === 32) {
+                    char = '␣';
+                    desc = 'Espacio';
+                } else {
+                    char = String.fromCharCode(i);
+                    desc = char;
+                }
+
+                charSpan.textContent = char;
+                codeSpan.textContent = i;
+                cell.appendChild(charSpan);
+                cell.appendChild(codeSpan);
+                cell.title = `ASCII ${i} - ${desc}`;
+                cell.addEventListener('click', () => openDetailModal(i));
+                container.appendChild(cell);
+                count++;
+            }
+            document.getElementById('charCount').textContent = `${count} caracteres`;
+        }
+
+        // Modal de detalle
+        function openDetailModal(code) {
+            const modal = document.getElementById('detailModal');
+            document.getElementById('detailChar').textContent = code <= 31 ? controlNames[code] :
+                code === 127 ? 'DEL' : code === 32 ? '␣' : String.fromCharCode(code);
+            document.getElementById('detailDesc').textContent = getDescription(code);
+            document.getElementById('detailDec').textContent = code;
+            document.getElementById('detailHex').textContent = '0x' + code.toString(16).toUpperCase().padStart(2, '0');
+            document.getElementById('detailOct').textContent = '0o' + code.toString(8).padStart(3, '0');
+            document.getElementById('detailBin').textContent = code.toString(2).padStart(8, '0');
+            document.getElementById('detailHtml').textContent = `&#${code};`;
+            document.getElementById('detailName').textContent = getControlName(code);
+            modal.classList.add('active');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        function getDescription(code) {
+            if (code <= 31) return `Carácter de control: ${controlNames[code]}`;
+            if (code === 127) return 'Carácter de control: DEL (suprimir)';
+            if (code === 32) return 'Espacio';
+            return `Carácter imprimible: ${String.fromCharCode(code)}`;
+        }
+
+        function getControlName(code) {
+            if (code <= 31) return controlNames[code];
+            if (code === 127) return DEL_NAME;
+            if (code === 32) return 'SPACE';
+            return String.fromCharCode(code);
+        }
+
+        // Búsqueda
+        function searchASCII() {
+            const raw = document.getElementById('searchInput').value.trim();
+            if (raw === '') {
+                clearSearch();
+                return;
+            }
+            let code = -1;
+            // Intento como decimal puro
+            if (/^\d+$/.test(raw)) {
+                code = parseInt(raw, 10);
+            }
+            // Intento hexadecimal: 0x... o solo hex
+            else if (/^(0x)?[0-9a-fA-F]+$/.test(raw)) {
+                code = parseInt(raw.replace('0x', ''), 16);
+            }
+            // Intento como carácter único
+            else if (raw.length === 1) {
+                code = raw.charCodeAt(0);
+            } else {
+                openInfoModal('Formato no reconocido', 'Ingresá un número decimal, hexadecimal (0x..) o un solo carácter.');
+                return;
+            }
+
+            if (code < 0 || code > 255) {
+                openInfoModal('Código fuera de rango', 'El código debe estar entre 0 y 255.');
+                return;
+            }
+
+            highlightedIndex = code;
+            // Ajustar filtro para que el resultado sea visible
+            if (currentFilter === 'standard' && code > 127) {
+                filterRange('all');
+            } else if (currentFilter === 'extended' && code < 128) {
+                filterRange('all');
+            } else {
+                buildASCIITable(currentFilter);
+            }
+            // Hacer scroll al elemento resaltado
+            setTimeout(() => {
+                const cell = document.querySelector('.ascii-cell.highlight');
+                if (cell) cell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function clearSearch() {
+            highlightedIndex = -1;
+            document.getElementById('searchInput').value = '';
+            buildASCIITable(currentFilter);
+        }
+
+        // Filtros de rango
+        function filterRange(range) {
+            currentFilter = range;
+            const btnAll = document.getElementById('btnAll');
+            const btnStandard = document.getElementById('btnStandard');
+            const btnExtended = document.getElementById('btnExtended');
+
+            btnAll.className = 'btn-outline-utn text-sm justify-center w-full';
+            btnStandard.className = 'btn-outline-utn text-sm justify-center w-full';
+            btnExtended.className = 'btn-outline-utn text-sm justify-center w-full';
+
+            if (range === 'all') btnAll.className = 'btn-active-utn text-sm justify-center w-full';
+            if (range === 'standard') btnStandard.className = 'btn-active-utn text-sm justify-center w-full';
+            if (range === 'extended') btnExtended.className = 'btn-active-utn text-sm justify-center w-full';
+
+            // Si hay búsqueda activa y el filtro la excluye, limpiar búsqueda
+            if (highlightedIndex !== -1) {
+                if ((range === 'standard' && highlightedIndex > 127) || (range === 'extended' && highlightedIndex <
+                    128)) {
+                    clearSearch();
+                }
+            }
+            buildASCIITable(range);
+        }
+
+        // Modal "Acerca de"
+        function openAboutModal() {
+            document.getElementById('aboutModal').classList.add('active');
+        }
+
+        function closeAboutModal() {
+            document.getElementById('aboutModal').classList.remove('active');
+        }
+
+        // Cerrar modales al hacer clic fuera
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDetailModal();
+        });
+        document.getElementById('aboutModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAboutModal();
+        });
+
+        // Inicializar
+        buildASCIITable('all');
+    </script>
+</body>
+</html>
